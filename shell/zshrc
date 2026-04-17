@@ -110,12 +110,21 @@ source $ZSH/oh-my-zsh.sh
 # alias aocs_fsw="docker run -it --rm --privileged --network=host -v /home/juan/Workspace/vhr_acsw_cfs:/cfs rtems-6.1-rc2-dev"
 #alias aocs_fsw="docker run -it --rm --privileged --network=host -v /home/juan/Workspace/vhr_acsw_cfs:/cfs --workdir /cfs rtems-6.1-rc2-dev"
 alias adams_dev="xhost +local:docker 2&> /dev/null; sudo docker rm --force adams 2&> /dev/null; sudo docker run --rm -it --privileged --ipc=host --network='host' -e QT_X11_NO_MITSHM=1 -e DISPLAY=$DISPLAY -v ~/Workspace/ADAMS:/home/developer/ADAMS --workdir /home/developer/ADAMS --name adams --user developer visionaspace/adams_dev:latest bash -l"
+
 # alias adams_dev_24='xhost +local:docker 2&> /dev/null; sudo docker rm --force adams 2&> /dev/null; sudo docker run --rm -it --privileged --ipc=host --network='\''host'\'' -e QT_X11_NO_MITSHM=1 -e DISPLAY=:1 -v ~/Workspace/ADAMS:/home/developer/ADAMS --workdir /home/developer/ADAMS --name adams --user developer adams-local:24.04 bash -l'
 # Note que o "-v" para a gema foi removido e o nome da imagem no final mudou
 # alias adams_dev="xhost +local:docker 2&> /dev/null; sudo docker rm --force adams 2&> /dev/null; sudo docker run --rm -it --privileged --ipc=host --network='host' -e QT_X11_NO_MITSHM=1 -e DISPLAY=$DISPLAY -v ~/Workspace/ADAMS:/home/developer/ADAMS --workdir /home/developer/ADAMS --name adams --user developer adams-image:1.0"
+
 alias obsw_dev="docker run --rm -it -v ~/Workspace/vhr_obsw_cfs:/home/developer/vhr_obsw_cfs --workdir /home/developer/vhr_obsw_cfs --privileged --network=host --user developer visionaspace/vhr_obsw_dev:latest /bin/bash"
+
+alias obsw_prod="docker run --rm -it -v ~/Workspace/vhr_obsw_cfs:/home/developer/vhr_obsw_cfs --workdir /home/developer/vhr_obsw_cfs --privileged --network=host --user developer ghcr.io/visionaspace/devops_tools/vhr_obsw_prod:1.1 /bin/bash"
+
 alias acsw_dev="docker run --rm -it -v ~/Workspace/vhr_acsw_cfs:/home/developer/vhr_acsw_cfs --workdir /home/developer/vhr_acsw_cfs --privileged --network=host --user devel visionaspace/vhr_acsw_dev:latest /bin/bash"
+
+alias acsw_prod="docker run --rm -it -v ~/Workspace/vhr_acsw_cfs:/home/developer/vhr_acsw_cfs --workdir /home/developer/vhr_acsw_cfs --privileged --network=host --user devel ghcr.io/visionaspace/devops_tools/vhr_acsw_prod:2.1 /bin/bash"
+
 alias acsw_dev_linux="docker run --rm -it -v ~/Workspace/vhr_acsw_cfs:/home/developer/vhr_acsw_cfs --workdir /home/developer/vhr_acsw_cfs --privileged --network=host --user developer visionaspace/vhr_obsw_dev:latest /bin/bash"
+
 export PATH="$HOME/.rbenv/bin:$PATH"
 export PATH="$PATH:$(go env GOPATH)/bin"
 export NODE_TLS_REJECT_UNAUTHORIZED=0
