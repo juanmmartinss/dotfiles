@@ -1,4 +1,9 @@
-require("kanagawa").setup({
+local status_ok, kanagawa = pcall(require, "kanagawa")
+if not status_ok then
+  return
+end
+
+kanagawa.setup({
   compile = false,
   undercurl = true,
   commentStyle = { italic = true },
