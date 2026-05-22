@@ -1,12 +1,21 @@
 return {
   "danymat/neogen",
+
+  dependencies = {
+    "nvim-treesitter/nvim-treesitter",
+  },
+
   config = function()
     require("neogen").setup()
   end,
-  keys = function()
-    local default_opts = { noremap = true, silent = true }
-    vim.keymap.set("n", "<leader>dg", function()
-      require("neogen").generate()
-    end, default_opts)
-  end
+
+  keys = {
+    {
+      "<leader>dg",
+      function()
+        require("neogen").generate()
+      end,
+      desc = "Generate annotations",
+    },
+  },
 }
