@@ -21,4 +21,5 @@ cyberdream.setup({
   end,
 })
 
+vim.g.airline_theme = "base16_default_dark"
 vim.cmd("colorscheme cyberdream")
