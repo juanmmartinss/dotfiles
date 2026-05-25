@@ -20,4 +20,5 @@ tokyonight.setup({
   lualine_bold = true,
 })
 
+vim.g.airline_theme = "base16_default_dark"
 vim.cmd("colorscheme tokyonight")
