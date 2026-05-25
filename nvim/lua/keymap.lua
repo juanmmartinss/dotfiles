@@ -44,28 +44,3 @@ map('v', 'K', ":m '<-2<CR>gv=gv", { silent = true, desc = 'Mover bloco para cima
 -- Substituir a palavra em que o cursor está
 map('n', 's', 's', { desc = 'Substituir caractere' })
 map('x', 's', 's', { desc = 'Substituir seleção' })
-
--- Menu do Telescope exclusivo para os seus temas instalados na config
-map("n", "<leader>th", function()
-  local config_path = vim.fn.stdpath("config") .. "/lua/aparence/custom_schemes"
-
-  local arquivos = vim.fn.readdir(config_path)
-  local meus_temas = {}
-
-  for _, arquivo in ipairs(arquivos) do
-    if arquivo:match("%.lua$") then
-      local nome_tema = arquivo:gsub("%.lua$", "")
-      table.insert(meus_temas, nome_tema)
-    end
-  end
-
-  vim.ui.select(meus_temas, { prompt = "Personal Config:" }, function(tema_escolhido)
-    if tema_escolhido then
-      package.loaded["aparence.custom_schemes." .. tema_escolhido] = nil
-
-      require("aparence.custom_schemes." .. tema_escolhido)
-
-      print("Loading: " .. tema_escolhido)
-    end
-  end)
-end, { desc = "Personal Themes" })
