@@ -38,4 +38,10 @@ link git/gitconfig .gitconfig
 # GDB (se existir)
 [ -f "$DOTFILES/gdb/gdbinit" ] && link gdb/gdbinit .gdbinit
 
+# --- GNOME Terminal Theme Setup ---
+# if [ -f "$DOTFILES/shell/kanagawa_terminal.sh" ]; then
+#   echo "Applying terminal colors..."
+#   bash "$DOTFILES/shell/kanagawa_terminal.sh"
+# fi
+
 echo "✅ Dotfiles installed successfully."
