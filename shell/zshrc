@@ -131,6 +131,8 @@ alias acsw_dev_linux="docker run --rm -it -v ~/Workspace/vhr_acsw_cfs:/home/deve
 export PATH="$HOME/.rbenv/bin:$PATH"
 export PATH="$PATH:$(go env GOPATH)/bin"
 export NODE_TLS_REJECT_UNAUTHORIZED=0
+export PATH="$HOME/.npm-global/bin:$PATH"
+
 eval "$(rbenv init -)"
 
 # Generated for envman. Do not edit.
