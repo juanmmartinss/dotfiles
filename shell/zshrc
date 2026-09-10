@@ -114,6 +114,8 @@ bindkey '^j' autosuggest-accept
 #alias aocs_fsw="docker run -it --rm --privileged --network=host -v /home/juan/Workspace/vhr_acsw_cfs:/cfs --workdir /cfs rtems-6.1-rc2-dev"
 alias adams_dev="xhost +local:docker 2&> /dev/null; sudo docker rm --force adams 2&> /dev/null; sudo docker run --rm -it --privileged --ipc=host --network='host' -e QT_X11_NO_MITSHM=1 -e DISPLAY=$DISPLAY -v ~/Workspace/ADAMS:/home/developer/ADAMS --workdir /home/developer/ADAMS --name adams --user developer visionaspace/adams_dev:latest bash -l"
 
+alias adams_web='cd /home/juan/Workspace/ADAMS'
+
 # alias adams_dev_24='xhost +local:docker 2&> /dev/null; sudo docker rm --force adams 2&> /dev/null; sudo docker run --rm -it --privileged --ipc=host --network='\''host'\'' -e QT_X11_NO_MITSHM=1 -e DISPLAY=:1 -v ~/Workspace/ADAMS:/home/developer/ADAMS --workdir /home/developer/ADAMS --name adams --user developer adams-local:24.04 bash -l'
 # Note que o "-v" para a gema foi removido e o nome da imagem no final mudou
 # alias adams_dev="xhost +local:docker 2&> /dev/null; sudo docker rm --force adams 2&> /dev/null; sudo docker run --rm -it --privileged --ipc=host --network='host' -e QT_X11_NO_MITSHM=1 -e DISPLAY=$DISPLAY -v ~/Workspace/ADAMS:/home/developer/ADAMS --workdir /home/developer/ADAMS --name adams --user developer adams-image:1.0"
