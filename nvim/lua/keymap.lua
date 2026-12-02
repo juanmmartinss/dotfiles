@@ -21,10 +21,6 @@ map('v', '<C-s>', '<Esc>:w<CR>', { silent = true, desc = 'Salvar' })
 -- Fechar
 map('n', '<C-q>', ':q<CR>', { silent = true, desc = 'Fechar' })
 
--- Apagar sem copiar para o registro (Blackhole)
-map('n', 'dd', '"_dd', { desc = 'Deletar linha sem copiar' })
-map('v', 'd', '"_d', { desc = 'Deletar seleção sem copiar' })
-
 -- Pular meia página e manter o cursor no centro
 map('n', '<C-d>', '<C-d>zz', { desc = 'Pular meia página para baixo' })
 map('n', '<C-u>', '<C-u>zz', { desc = 'Pular meia página para cima' })
@@ -44,3 +40,6 @@ map('v', 'K', ":m '<-2<CR>gv=gv", { silent = true, desc = 'Mover bloco para cima
 -- Substituir a palavra em que o cursor está
 map('n', 's', 's', { desc = 'Substituir caractere' })
 map('x', 's', 's', { desc = 'Substituir seleção' })
+
+-- Selecionar todo o arquivo
+map('n', '<C-a>', 'ggVG', { desc = 'Selecionar tudo' })
