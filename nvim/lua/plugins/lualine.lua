@@ -132,6 +132,11 @@ return {
           'buffers',
           show_filename_only = true,
           show_modified_status = true,
+          symbols = {
+            alternate_file = '󰁍 ',
+            modified = ' ●',
+            readonly = ' 󰌾',
+          },
         },
       },
 
