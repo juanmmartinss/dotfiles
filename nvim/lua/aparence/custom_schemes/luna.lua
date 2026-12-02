@@ -5,7 +5,7 @@ end
 
 luna.setup({
   transparent = false,
-  accent = 1.0,
+  accent = 0.7,
   plugins = {
     all = false,
   },
