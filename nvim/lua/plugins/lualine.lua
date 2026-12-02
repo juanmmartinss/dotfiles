@@ -23,6 +23,7 @@ return {
     },
 
     sections = {
+      -- Modo atual
       lualine_a = {
         {
           'mode',
@@ -34,6 +35,7 @@ return {
         },
       },
 
+      -- Git
       lualine_b = {
         'branch',
         {
@@ -46,6 +48,7 @@ return {
         },
       },
 
+      -- Arquivo atual
       lualine_c = {
         {
           'filename',
@@ -58,17 +61,61 @@ return {
         },
       },
 
+      -- Informações de desenvolvimento
       lualine_x = {
-        'diagnostics',
+        {
+          'diagnostics',
+          symbols = {
+            error = ' ',
+            warn = ' ',
+            info = ' ',
+            hint = ' ',
+          },
+        },
+
+        -- Servidor LSP ativo
+        {
+          function()
+            local clients = vim.lsp.get_clients({ bufnr = 0 })
+            if #clients == 0 then
+              return ''
+            end
+
+            local names = {}
+            for _, client in ipairs(clients) do
+              table.insert(names, client.name)
+            end
+
+            return '󰒋 ' .. table.concat(names, ', ')
+          end,
+        },
+
+        -- Pesquisa atual
+        'searchcount',
+
+        -- Macro em gravação
+        {
+          function()
+            local recording = vim.fn.reg_recording()
+            if recording == '' then
+              return ''
+            end
+
+            return 'REC @' .. recording
+          end,
+        },
+
         'encoding',
         'fileformat',
         'filetype',
       },
 
+      -- Progresso
       lualine_y = {
         'progress',
       },
 
+      -- Posição do cursor
       lualine_z = {
         {
           'location',
@@ -87,6 +134,7 @@ return {
           show_modified_status = true,
         },
       },
+
       lualine_z = {
         'tabs',
       },
