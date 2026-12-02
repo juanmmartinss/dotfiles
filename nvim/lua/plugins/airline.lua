@@ -1,6 +1,7 @@
 return {
   {
     'vim-airline/vim-airline',
+    enabled = false,
     dependencies = { 'vim-airline/vim-airline-themes' },
     config = function()
       -- Configuração do vim-airline aqui
