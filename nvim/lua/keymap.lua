@@ -42,4 +42,4 @@ map('n', 's', 's', { desc = 'Substituir caractere' })
 map('x', 's', 's', { desc = 'Substituir seleção' })
 
 -- Selecionar todo o arquivo
-map('n', '<C-a>', 'ggVG', { desc = 'Selecionar tudo' })
+map('n', '<leader>a', 'ggVG', { desc = 'Selecionar tudo' })
