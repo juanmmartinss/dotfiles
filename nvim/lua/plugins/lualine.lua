@@ -130,19 +130,24 @@ return {
     tabline = {
       lualine_a = {
         {
-          'buffers',
-          show_filename_only = true,
+          'tabs',
+          mode = 2,
+          path = 0,
+          max_length = function()
+            return vim.o.columns - 15
+          end,
+          tab_max_length = 30,
           show_modified_status = true,
           symbols = {
-            alternate_file = '󰁍 ',
             modified = ' ●',
-            readonly = ' 󰌾',
           },
         },
       },
 
       lualine_z = {
-        'tabs',
+        function()
+          return '󰓩 ' .. #vim.api.nvim_list_tabpages()
+        end,
       },
     },
   },
