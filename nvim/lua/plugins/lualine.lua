@@ -1,10 +1,11 @@
 return {
   'nvim-lualine/lualine.nvim',
   enabled = true,
+  lazy = false,
+  priority = 500,
   dependencies = {
     'nvim-tree/nvim-web-devicons',
   },
-  event = 'VeryLazy',
   opts = {
     options = {
       theme = 'auto',
