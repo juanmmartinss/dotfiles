@@ -25,7 +25,7 @@ link shell/zshrc .zshrc
 [ -f "$DOTFILES/shell/bashrc" ] && link shell/bashrc .bashrc
 
 # Neovim
-bash "$DOTFILES/scripts/install_neovim.sh"
+bash "$DOTFILES/scripts/install_nvim.sh"
 
 mkdir -p ~/.config
 backup ~/.config/nvim
