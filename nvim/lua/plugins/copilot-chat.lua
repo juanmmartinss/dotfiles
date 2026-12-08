@@ -6,6 +6,7 @@ return {
    },
   config = function()
     require("CopilotChat").setup({
+      model = "auto",
       window = {
         layout = "float",
         width = 0.4,
