@@ -57,7 +57,7 @@ return {
           symbols = {
             modified = ' ●',
             readonly = ' 󰌾',
-            unnamed = '[Sem nome]',
+            unnamed = '[No Name]',
           },
         },
       },

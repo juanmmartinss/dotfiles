@@ -1,19 +1,20 @@
 return {
   {
     "nvim-treesitter/nvim-treesitter",
+    lazy = false,
     build = ":TSUpdate",
     config = function()
-      local status, configs = pcall(require, "nvim-treesitter.configs")
-      if not status then 
-        return 
-      end
+      local parsers = { "c", "ruby", "python", "lua", "vim" }
 
-      configs.setup({
-        ensure_installed = { "c", "ruby", "python", "lua", "vim" },
-        auto_install = true,
-        highlight = { enable = true },
-        indent = { enable = true },
-        matchup = { enable = true },
+      require("nvim-treesitter").setup({})
+      require("nvim-treesitter").install(parsers)
+
+      vim.api.nvim_create_autocmd("FileType", {
+        pattern = parsers,
+        callback = function(args)
+          vim.treesitter.start(args.buf)
+          vim.bo[args.buf].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+        end,
       })
     end,
   },
