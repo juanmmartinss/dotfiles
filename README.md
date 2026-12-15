@@ -1,8 +1,8 @@
 # Dotfiles
 
-Configuracoes pessoais de shell, Git, Neovim e tmux.
+Configurações pessoais de shell, Git, Neovim e tmux.
 
-## Instalacao
+## Instalação
 
 Clone este repositorio e execute:
 
@@ -18,7 +18,7 @@ Para instalar o Docker no Ubuntu:
 ./scripts/install_docker.sh
 ```
 
-Por padrao, o script nao altera o acesso do usuario ao Docker. Para adicionar o usuario atual ao grupo `docker`:
+Por padrão, o script não altera o acesso do usuário ao Docker. Para adicionar o usuario atual ao grupo `docker`:
 
 ```bash
 ./scripts/install_docker.sh --add-user-to-docker-group
